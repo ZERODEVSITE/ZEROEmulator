@@ -9,7 +9,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
       - run: python make_icon.py
-      - run: pyinstaller --noconfirm --onefile --windowed --name "ZERO Emulator" --icon icon.ico --add-data "assets;assets" --collect-data qtawesome main.py
+      - run: pyinstaller --noconfirm --onefile --windowed --name "ZERO Emulator" --icon icon.ico --add-data "assets;assets" --collect-data qtawesome --collect-data pyaxmlparser main.py
       - name: Check size (150 MB max)
         shell: pwsh
         run: if ((Get-Item "dist/ZERO Emulator.exe").Length -gt 150MB) { throw "too big" }
