@@ -1,0 +1,17 @@
+name: Build
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python make_icon.py
+      - run: pyinstaller --noconfirm --onefile --windowed --name "ZERO Emulator" --icon icon.ico --add-data "assets;assets" --collect-data qtawesome main.py
+      - name: Check size (150 MB max)
+        shell: pwsh
+        run: if ((Get-Item "dist/ZERO Emulator.exe").Length -gt 150MB) { throw "too big" }
+      - uses: actions/upload-artifact@v4
+        with: { name: ZERO-Emulator, path: "dist/ZERO Emulator.exe" }
