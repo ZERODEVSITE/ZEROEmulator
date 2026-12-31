@@ -54,7 +54,7 @@ class Drop(QFrame):
         logo = label(""); logo.setPixmap(QIcon(str(BASE / "icon.svg")).pixmap(112, 112))
         self.name = label("اسحب ملف APK هنا", "title")
         self.hint = label("أو اختره من جهازك", "muted")
-        self.pick = button("اختيار ملف", "fa6s.folder-open", self.browse)
+        self.pick = button("اختيار ملف", "fa5s.folder-open", self.browse)
         for w in (logo, self.name, self.hint):
             box.addWidget(w)
         box.addWidget(self.pick, 0, Qt.AlignCenter); box.addStretch()
@@ -93,8 +93,8 @@ class Window(QWidget):
         side.addStretch()
         self.status = label("جاهز", "muted"); self.bar = QProgressBar(); self.bar.setTextVisible(False)
         self.bar.setValue(0)
-        self.go = button("تشغيل التطبيق", "fa6s.play", self.start, "main"); self.go.setEnabled(False)
-        self.halt = button("إيقاف المحاكي", "fa6s.stop", self.stop)
+        self.go = button("تشغيل التطبيق", "fa5s.play", self.start, "main"); self.go.setEnabled(False)
+        self.halt = button("إيقاف المحاكي", "fa5s.stop", self.stop)
         for w in (self.status, self.bar, self.go, self.halt):
             side.addWidget(w)
         self.panel = panel
